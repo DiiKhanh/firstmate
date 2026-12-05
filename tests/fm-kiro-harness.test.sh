@@ -364,8 +364,8 @@ case "${1:-}" in
     # A spawn types a short line sourcing its staged launch file rather than the
     # launch itself, so read that file back and log what the pane will run.
     case "$literal" in
-      ". '"*"'")
-        staged=${literal#". '"}
+      *". '"*"'")
+        staged=${literal#*". '"}
         staged=${staged%"'"}
         [ ! -f "$staged" ] || literal=$(cat "$staged")
         ;;
