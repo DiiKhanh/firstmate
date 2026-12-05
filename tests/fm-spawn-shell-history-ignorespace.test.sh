@@ -10,7 +10,8 @@ set -u
 
 TMP_ROOT=$(fm_test_tmproot fm-spawn-shell-history-ignorespace)
 
-# run_spawn <name> <flag:0|1> - leaves the pane and launch logs in $TMP_ROOT/<name>.
+# run_spawn <name> <flag:0|1> - leaves the pane, launch, and launch-source logs in
+# $TMP_ROOT/<name>.
 run_spawn() {
   local name=$1 flag=$2 case_dir home proj wt fakebin out
   case_dir="$TMP_ROOT/$name"
@@ -24,7 +25,9 @@ run_spawn() {
   [ "$flag" = 0 ] || : > "$home/config/shell-history-ignorespace"
   : > "$case_dir/pane.log"
   : > "$case_dir/launch.log"
+  : > "$case_dir/launch-source.log"
   out=$(FM_FAKE_LAUNCH_LOG="$case_dir/launch.log" FM_FAKE_PANE_LOG="$case_dir/pane.log" \
+    FM_FAKE_LAUNCH_SOURCE_LOG="$case_dir/launch-source.log" \
     fm_test_run_spawn "$home" "$wt" "$fakebin" "$name-a1" "$proj" --mode no-mistakes --yolo off) \
     || fail "$name: spawn should succeed: $out"
   [ -s "$case_dir/pane.log" ] || fail "$name: spawn typed no pane setup lines"
@@ -35,8 +38,8 @@ test_flag_on() {
   run_spawn on 1
   ! grep -q '^[^ ]' "$TMP_ROOT/on/pane.log" \
     || fail "every pane setup line should start with a space:"$'\n'"$(cat "$TMP_ROOT/on/pane.log")"
-  grep -q "^ \. '" "$TMP_ROOT/on/launch.log" \
-    || fail "the launch source line should start with a space:"$'\n'"$(cat "$TMP_ROOT/on/launch.log")"
+  grep -q "^ \\\\\. '" "$TMP_ROOT/on/launch-source.log" \
+    || fail "the launch source line should start with a space:"$'\n'"$(cat "$TMP_ROOT/on/launch-source.log")"
   pass "shell-history-ignorespace prefixes pane setup and launch lines with a space"
 }
 
