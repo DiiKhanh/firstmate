@@ -116,7 +116,7 @@ with (root / "model.lock").open("w") as lock:
             error = {"code": "agent_not_found"}
     elif command in (("pane", "run"), ("pane", "send-text")):
         payload = args[3]
-        if payload.startswith(". '"):
+        if payload.startswith((". '", "\\. '")):
             payload = Path(shlex.split(payload)[1]).read_text()
         current = next(item for item in panes if item["pane_id"] == args[2])
         if payload.startswith("cd -- "):

@@ -3157,7 +3157,7 @@ rex_claude_case() {  # <name> <id> <recorded-harness> <recorded-claude-session-i
 #!/usr/bin/env bash
 for a in "$@"; do
   case "$a" in
-    ". '"*"'") staged=${a#". '"}; staged=${staged%"'"}; [ ! -f "$staged" ] || cat "$staged" >> "$FM_REX_FAKE_DIR/launched" ;;
+    *". '"*"'") staged=${a#*". '"}; staged=${staged%"'"}; [ ! -f "$staged" ] || cat "$staged" >> "$FM_REX_FAKE_DIR/launched" ;;
   esac
 done
 exec "$(dirname "$0")/rex-fake" "$@"

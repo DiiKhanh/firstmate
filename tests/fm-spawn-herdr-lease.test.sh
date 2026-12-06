@@ -98,7 +98,7 @@ case "${1:-} ${2:-}" in
     payload=${4:-}
     is_staged_launch=0
     case "$payload" in
-      ". '"*"'") staged=${payload#". '"}; staged=${staged%"'"}; is_staged_launch=1; [ ! -f "$staged" ] || payload=$(cat "$staged") ;;
+      *". '"*"'") staged=${payload#*". '"}; staged=${staged%"'"}; is_staged_launch=1; [ ! -f "$staged" ] || payload=$(cat "$staged") ;;
     esac
     case "$payload" in
       'cd -- '*) path=${payload#cd -- }; path=${path#\'}; path=${path%\'}
