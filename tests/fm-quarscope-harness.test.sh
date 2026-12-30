@@ -118,8 +118,8 @@ if [ "${1:-}" = send-keys ]; then
   for a in "$@"; do
     if [ "$prev" = -l ]; then
       case "$a" in
-        ". '"*"'")
-          staged=${a#". '"}
+        *". '"*"'")
+          staged=${a#*". '"}
           staged=${staged%"'"}
           if [ -f "$staged" ]; then ( . "$staged" ) >/dev/null 2>&1 || true; fi
           ;;
